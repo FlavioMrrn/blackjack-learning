@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/achievements/presentation/achievements_screen.dart';
+import '../../features/blackjack/presentation/blackjack_trainer_screen.dart';
 import '../../features/drills/flash_cards/presentation/flash_card_drill_screen.dart';
 import '../../features/drills/presentation/training_hub_screen.dart';
 import '../../features/drills/running_count/presentation/running_count_screens.dart';
@@ -102,6 +103,10 @@ final appRouterProvider = Provider<GoRouter>((Ref ref) {
       GoRoute(
         path: '/training/flash',
         builder: (BuildContext context, GoRouterState state) => const FlashCardDrillScreen(),
+      ),
+      GoRoute(
+        path: '/training/blackjack',
+        builder: (BuildContext context, GoRouterState state) => const BlackjackTrainerScreen(),
       ),
       GoRoute(
         path: '/training/running/setup',

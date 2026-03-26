@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/repositories/achievement_repository_impl.dart';
 import '../data/repositories/challenge_repository_impl.dart';
 import '../data/repositories/lesson_repository_impl.dart';
+import '../data/repositories/lesson_progress_repository_impl.dart';
 import '../data/repositories/settings_repository_impl.dart';
 import '../data/repositories/stats_repository_impl.dart';
 import '../domain/entities/achievement.dart';
@@ -34,6 +35,9 @@ final challengeRepositoryProvider = Provider<ChallengeRepository>(
 );
 final lessonRepositoryProvider = Provider<LessonRepository>(
   (Ref ref) => const LessonRepositoryImpl(),
+);
+final lessonProgressRepositoryProvider = Provider<LessonProgressRepository>(
+  (Ref ref) => LessonProgressRepositoryImpl.create(),
 );
 final preferencesServiceProvider = Provider<PreferencesService>(
   (Ref ref) => const PreferencesService(),
@@ -83,12 +87,17 @@ final dailyChallengeProvider = FutureProvider<DailyChallenge>((Ref ref) async {
 final lessonsProvider = Provider<List<Lesson>>(
   (Ref ref) => ref.read(lessonRepositoryProvider).fetchLessons(),
 );
+final lessonProgressProvider =
+    AsyncNotifierProvider<LessonProgressNotifier, Map<String, LessonCompletion>>(
+  LessonProgressNotifier.new,
+);
 final startupProvider = FutureProvider<void>((Ref ref) async {
   await Future.wait<dynamic>(<Future<dynamic>>[
     ref.read(settingsProvider.future),
     ref.read(userStatsProvider.future),
     ref.read(achievementsProvider.future),
     ref.read(dailyChallengeProvider.future),
+    ref.read(lessonProgressProvider.future),
   ]);
 });
 
@@ -144,6 +153,33 @@ class AchievementsNotifier extends AsyncNotifier<List<Achievement>> {
 
   Future<void> reset() async {
     state = const AsyncData(<Achievement>[]);
+  }
+}
+
+class LessonProgressNotifier extends AsyncNotifier<Map<String, LessonCompletion>> {
+  @override
+  Future<Map<String, LessonCompletion>> build() =>
+      ref.read(lessonProgressRepositoryProvider).loadAll();
+
+  Future<LessonCompletion> saveQuizResult({
+    required String lessonId,
+    required int score,
+    required int questionCount,
+  }) async {
+    final LessonCompletion? previous = state.valueOrNull?[lessonId];
+    final LessonCompletion next = LessonCompletion(
+      lessonId: lessonId,
+      bestScore: previous == null ? score : score > previous.bestScore ? score : previous.bestScore,
+      questionCount: questionCount,
+      completedAt: DateTime.now(),
+      isValidated: score >= ((questionCount * 0.7).ceil()),
+    );
+    final Map<String, LessonCompletion> updated =
+        Map<String, LessonCompletion>.from(state.valueOrNull ?? <String, LessonCompletion>{})
+          ..[lessonId] = next;
+    state = AsyncData(updated);
+    await ref.read(lessonProgressRepositoryProvider).save(next);
+    return next;
   }
 }
 

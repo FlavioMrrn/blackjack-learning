@@ -32,9 +32,9 @@ class HomeDashboardScreen extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(999),
               ),
               const SizedBox(height: 12),
-              Text('Niveau ${stats?.level ?? 1}  •  ${stats?.xp ?? 0} XP'),
+              Text('Niveau ${stats?.level ?? 1} • ${stats?.xp ?? 0} XP'),
               const SizedBox(height: 8),
-              Text('Prochain palier: ${stats?.xpToNextLevel ?? 150} XP'),
+              Text('Prochain palier : ${stats?.xpToNextLevel ?? 150} XP'),
             ],
           ),
         ),
@@ -50,7 +50,11 @@ class HomeDashboardScreen extends ConsumerWidget {
             StatTile(label: 'Précision', value: AppFormatters.percent(stats?.globalAccuracy ?? 0), icon: Icons.gps_fixed),
             StatTile(label: 'Réponse moy.', value: AppFormatters.seconds(stats?.averageResponseMs ?? 0), icon: Icons.timer_outlined),
             StatTile(label: 'Meilleure série', value: '${stats?.bestCombo ?? 0}', icon: Icons.local_fire_department_outlined),
-            StatTile(label: 'Dernière session', value: stats?.lastTrainingAt == null ? 'Jamais' : AppFormatters.shortDate.format(stats!.lastTrainingAt!), icon: Icons.history_outlined),
+            StatTile(
+              label: 'Dernière session',
+              value: stats?.lastTrainingAt == null ? 'Jamais' : AppFormatters.shortDate.format(stats!.lastTrainingAt!),
+              icon: Icons.history_outlined,
+            ),
           ],
         ),
         const SizedBox(height: 16),
@@ -58,6 +62,12 @@ class HomeDashboardScreen extends ConsumerWidget {
           title: 'Actions rapides',
           child: Column(
             children: <Widget>[
+              ElevatedButton.icon(
+                onPressed: () => context.push('/training/blackjack'),
+                icon: const Icon(Icons.casino_outlined),
+                label: const Text('Lancer une manche coachée'),
+              ),
+              const SizedBox(height: 12),
               ElevatedButton.icon(
                 onPressed: () => context.push('/training/flash'),
                 icon: const Icon(Icons.flash_on_outlined),
@@ -71,8 +81,11 @@ class HomeDashboardScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
               ElevatedButton.icon(
-                onPressed: () => context.push('/shoe/play', extra: const ShoeSimulatorConfig(deckCount: 6, penetration: 0.75)),
-                icon: const Icon(Icons.casino_outlined),
+                onPressed: () => context.push(
+                  '/shoe/play',
+                  extra: const ShoeSimulatorConfig(deckCount: 6, penetration: 0.75),
+                ),
+                icon: const Icon(Icons.style_outlined),
                 label: const Text('Lancer une simulation 6 decks'),
               ),
             ],
@@ -89,7 +102,7 @@ class HomeDashboardScreen extends ConsumerWidget {
                 const SizedBox(height: 6),
                 Text(challenge.description),
                 const SizedBox(height: 8),
-                Text('Objectif: ${challenge.targetScore}'),
+                Text('Objectif : ${challenge.targetScore}'),
               ],
             ),
           ),

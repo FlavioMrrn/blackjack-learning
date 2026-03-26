@@ -15,11 +15,13 @@ class AppBootstrap {
       Hive.openBox<dynamic>(BoxNames.stats),
       Hive.openBox<dynamic>(BoxNames.achievements),
       Hive.openBox<dynamic>(BoxNames.challenge),
+      Hive.openBox<dynamic>(BoxNames.lessonProgress),
     ]);
     final SeedService seedService = SeedService();
     final Box<dynamic> settingsBox = Hive.box<dynamic>(BoxNames.settings);
     final Box<dynamic> statsBox = Hive.box<dynamic>(BoxNames.stats);
     final Box<dynamic> achievementsBox = Hive.box<dynamic>(BoxNames.achievements);
+    final Box<dynamic> lessonProgressBox = Hive.box<dynamic>(BoxNames.lessonProgress);
     if (!settingsBox.containsKey('app')) {
       await settingsBox.put('app', const AppSettings().toMap());
     }
@@ -31,6 +33,9 @@ class AppBootstrap {
         'items',
         seedService.seedAchievements().map((Achievement entry) => entry.toMap()).toList(),
       );
+    }
+    if (!lessonProgressBox.containsKey('items')) {
+      await lessonProgressBox.put('items', <dynamic>[]);
     }
   }
 }

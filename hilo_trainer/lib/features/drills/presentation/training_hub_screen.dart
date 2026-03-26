@@ -59,6 +59,21 @@ class TrainingHubScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         InfoCard(
+          title: 'Blackjack coach',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              const Text('Jouer une manche pédagogique, suivre le count et comparer chaque décision à la basic strategy.'),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: () => context.push('/training/blackjack'),
+                child: const Text('Lancer le mode blackjack'),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        InfoCard(
           title: 'Succès',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

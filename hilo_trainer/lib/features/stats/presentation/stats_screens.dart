@@ -48,7 +48,7 @@ class StatsOverviewScreen extends ConsumerWidget {
                 .map(
                   (MapEntry<String, double> entry) => Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: Text('${entry.key}: ${AppFormatters.percent(entry.value)}'),
+                    child: Text('${_modeLabel(entry.key)} : ${AppFormatters.percent(entry.value)}'),
                   ),
                 )
                 .toList(),
@@ -66,6 +66,23 @@ class StatsOverviewScreen extends ConsumerWidget {
         ),
       ],
     );
+  }
+
+  String _modeLabel(String key) {
+    switch (key) {
+      case 'flashCards':
+        return 'Flash cards';
+      case 'runningCount':
+        return 'Running count';
+      case 'trueCount':
+        return 'True count';
+      case 'shoeSimulator':
+        return 'Simulation de chaussure';
+      case 'blackjackCoach':
+        return 'Blackjack coach';
+      default:
+        return key;
+    }
   }
 }
 
@@ -89,7 +106,7 @@ class StatsWeaknessesScreen extends ConsumerWidget {
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: CircleAvatar(child: Text(item.key)),
-                  title: Text('Carte / groupe: ${item.key}'),
+                  title: Text('Carte / groupe : ${item.key}'),
                   subtitle: Text('${item.value} erreur(s) cumulées'),
                 );
               },

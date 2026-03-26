@@ -27,3 +27,8 @@ abstract class LessonRepository {
   List<Lesson> fetchLessons();
   Lesson? findById(String id);
 }
+
+abstract class LessonProgressRepository {
+  Future<Map<String, LessonCompletion>> loadAll();
+  Future<void> save(LessonCompletion completion);
+}

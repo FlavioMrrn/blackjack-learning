@@ -3,6 +3,7 @@ enum SessionType {
   runningCount,
   trueCount,
   shoeSimulator,
+  blackjackCoach,
 }
 
 class SessionResult {
